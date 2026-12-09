@@ -1,0 +1,793 @@
+# Ukrainian translation for Dissent.
+# This file is distributed under the same license as the Dissent package.
+# Димко <Dymkovych@proton.me>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: dissent\n"
+"POT-Creation-Date: 2026-12-09 12:00+0000\n"
+"PO-Revision-Date: 2026-12-09 12:35+0200\n"
+"Last-Translator: Димко <Dymkovych@proton.me>\n"
+"Language-Team: Ukrainian\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : "
+"n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Gtranslator 50.0\n"
+
+#: internal/messages/summary.go:203 internal/messages/summary.go:209
+#: internal/messages/summary.go:215
+msgid " and "
+msgstr " і "
+
+#: internal/messages/summary.go:258
+#, c-format
+msgid "%d messages"
+msgid_plural "%d messages"
+msgstr[0] "%d повідомлення"
+msgstr[1] "%d повідомлення"
+msgstr[2] "%d повідомлень"
+msgstr[3] "%d повідомлення"
+
+#: internal/messages/summary.go:216
+#, c-format
+msgid "%d others"
+msgid_plural "%d others"
+msgstr[0] "ще %d"
+msgstr[1] "ще %d"
+msgstr[2] "ще %d"
+msgstr[3] "ще %d"
+
+#: internal/messages/poll.go:164 internal/messages/poll.go:251
+#, c-format
+msgid "%d votes"
+msgid_plural "%d votes"
+msgstr[0] "%d голос"
+msgstr[1] "%d голоси"
+msgstr[2] "%d голосів"
+msgstr[3] "%d голос"
+
+#: internal/messages/typingindicator.go:205
+#, c-format
+msgid "%s and %s are typing..."
+msgstr "%s і %s пишуть…"
+
+#: internal/messages/typingindicator.go:200
+#, c-format
+msgid "%s is typing..."
+msgstr "%s пише…"
+
+#: internal/messages/poll.go:169
+#, c-format
+msgid "%s left"
+msgstr "Залишилося: %s"
+
+#: internal/messages/typingindicator.go:210
+#, c-format
+msgid "%s, %s and %s are typing..."
+msgstr "%s, %s і %s пишуть…"
+
+#: internal/messages/summary.go:207 internal/messages/summary.go:213
+msgid ", "
+msgstr ", "
+
+#: internal/messages/composer/uploads.go:109
+#, c-format
+msgid "<i>%s</i> (%s) is larger than %s."
+msgstr "Розмір <i>%s</i> (%s) перевищує %s."
+
+#: internal/messages/summary.go:189
+msgid "?"
+msgstr "?"
+
+#: internal/messages/message.go:207
+msgid "Add _Reaction"
+msgstr "Додати _реакцію"
+
+#: internal/messages/content.go:196
+#, c-format
+msgid "Added %s to the group."
+msgstr "Додано %s до групи."
+
+#: internal/messages/view.go:1239
+#, c-format
+msgid "Are you sure you want to delete %s's message?"
+msgstr "Видалити повідомлення від %s?"
+
+#: internal/messages/prefs.go:18
+msgid "Ask Before Deleting"
+msgstr "Запит перед видаленням"
+
+#: internal/messages/prefs.go:20
+msgid "Ask before deleting a message."
+msgstr "Запитувати підтвердження перед видаленням повідомлення."
+
+#: internal/window/afk.go:18
+msgid "Away Timeout"
+msgstr "Час очікування бездіяльності"
+
+#: internal/window/chat.go:513
+#, c-format
+msgid "Back to %s"
+msgstr "Назад до %s"
+
+#: internal/messages/prefs.go:135
+msgid "Blocked Users"
+msgstr "Заблоковані користувачі"
+
+#: internal/messages/content.go:201
+msgid "Boosted the server!"
+msgstr "Сервер просунуто!"
+
+#: internal/sidebar/userbar.go:186
+msgid "Busy"
+msgstr "Не турбувати"
+
+#: internal/messages/content.go:185
+msgid "Calling you."
+msgstr "Виклик."
+
+#: internal/forum/forum.go:118
+msgid "Cannot Load Threads"
+msgstr "Не вдалося завантажити гілки"
+
+#: internal/messages/composer/composer.go:555
+msgid "Cannot edit message"
+msgstr "Не вдалося змінити повідомлення"
+
+#: internal/messages/view.go:1131
+msgid "Cannot react to message"
+msgstr "Не вдалося додати реакцію"
+
+#: internal/messages/component_modal.go:145
+msgid "Cannot submit the form"
+msgstr "Не вдалося надіслати форму"
+
+#: internal/messages/poll.go:295
+msgid "Cannot vote in poll"
+msgstr "Не вдалося проголосувати"
+
+#: internal/messages/content.go:187
+msgid "Changed the channel icon."
+msgstr "Змінено піктограму каналу."
+
+#: internal/messages/content.go:189
+#, c-format
+msgid "Changed the channel name to #%s."
+msgstr "Назву каналу змінено на #%s."
+
+#: internal/window/chat.go:432
+msgid "Channel Info"
+msgstr "Відомості про канал"
+
+#: internal/sidebar/channels/channel_item.go:188
+msgid "Chatting about: "
+msgstr "Тема розмови: "
+
+#: internal/messages/composer/composer.go:250
+msgid "Choose Emoji"
+msgstr "Емоджі"
+
+#: internal/mediaviewer/viewer.go:143
+msgid "Close"
+msgstr "Закрити"
+
+#: internal/messages/prefs.go:86
+msgid "Collapsed Message Timestamp"
+msgstr "Позначка часу згорнутих повідомлень"
+
+#: internal/messages/composer/composer.go:41
+#: internal/messages/composer/input.go:236
+#: internal/messages/composer/input.go:31
+#: internal/messages/composer/input.go:81
+#: internal/messages/composer/input_gtksource.go:17
+msgid "Composer"
+msgstr "Поле введення"
+
+#: internal/session/portal.go:95 internal/window/window_login.go:23
+msgid "Connecting"
+msgstr "З’єднання"
+
+#: internal/messages/composer/uploads.go:120
+msgid "Continue (dangerous)"
+msgstr "Продовжити попри ризик"
+
+#: internal/messages/view.go:454
+msgid "Conversation Summaries"
+msgstr "Підсумки розмов"
+
+#: internal/mediaviewer/viewer.go:411
+msgid "Copied URL"
+msgstr "Посилання скопійовано"
+
+#: internal/messages/message.go:287
+msgid "Copy JSON"
+msgstr "Копіювати JSON"
+
+#: internal/mediaviewer/viewer.go:111
+msgid "Copy URL"
+msgstr "Копіювати посилання"
+
+#: internal/mediaviewer/viewer.go:251
+msgid "Couldn't Load Image"
+msgstr "Не вдалося завантажити картинку"
+
+#: internal/mediaviewer/viewer.go:372
+msgid "Couldn't download the file"
+msgstr "Не вдалося завантажити файл"
+
+#: internal/messages/view.go:1238
+msgid "Delete Message"
+msgstr "Видалення повідомлення"
+
+#: internal/window/about/about.go:61
+msgid "Dependency Authors"
+msgstr "Автори залежностей"
+
+#: internal/sidebar/directbutton/button.go:41
+msgid "Direct Messages"
+msgstr "Особисті повідомлення"
+
+#: internal/gtkcord/state.go:402 internal/session/portal.go:20
+#: internal/session/session.go:41 internal/session/session.go:47
+#: internal/window/afk.go:19
+msgid "Discord"
+msgstr "Discord"
+
+#: internal/messages/composer/uploads.go:115
+msgid "Discord will not allow you to upload this file."
+msgstr "Discord не дозволяє завантажити цей файл."
+
+#: internal/mediaviewer/viewer.go:112 internal/mediaviewer/viewer.go:358
+msgid "Download"
+msgstr "Завантажити"
+
+#: internal/messages/composer/composer.go:589
+msgid "Edit"
+msgstr "Змінити"
+
+#: internal/messages/composer/composer.go:577
+msgid "Editing message"
+msgstr "Редагування повідомлення"
+
+#: internal/gtkcord/state.go:626
+msgid "Empty channel"
+msgstr "Порожній канал"
+
+#: internal/messages/composer/input.go:82
+msgid "Enable a semi-WYSIWYG feature that decorates the input Markdown text."
+msgstr "Напіввізуальне форматування розмітки Markdown під час введення."
+
+#: internal/messages/composer/input_gtksource.go:18
+msgid "Enable spell checking in the composer."
+msgstr "Перевірка правопису в полі введення."
+
+#: internal/messages/message.go:267
+msgid "Error marshaing JSON: "
+msgstr "Помилка серіалізації JSON: "
+
+#: internal/messages/contentreactions.go:358
+msgid "Error: "
+msgstr "Помилка: "
+
+#: internal/messages/composer/uploads.go:106
+msgid "File Too Large"
+msgstr "Файл завеликий"
+
+#: internal/mediaviewer/viewer.go:375
+msgid "File downloaded"
+msgstr "Файл завантажено"
+
+#: internal/mediaviewer/viewer.go:202 internal/mediaviewer/viewer.go:89
+msgid "Fullscreen"
+msgstr "Повноекранний режим"
+
+#: internal/messages/prefs.go:214
+msgid "Hide"
+msgstr "Сховати"
+
+#: internal/messages/poll.go:175
+msgid "Hide results"
+msgstr "Сховати результати"
+
+#: internal/sidebar/userbar.go:188
+msgid "Idle"
+msgstr "Неактивний"
+
+#: internal/sidebar/sidebar.go:107
+msgid "In_visible"
+msgstr "Не_видимий"
+
+#: internal/messages/interaction.go:139 internal/messages/interaction.go:38
+msgid "Interaction failed"
+msgstr "Помилка взаємодії"
+
+#: internal/sidebar/userbar.go:190
+msgid "Invisible"
+msgstr "Невидимий"
+
+#: internal/messages/content.go:183
+msgid "Joined the server."
+msgstr "Приєднався до сервера."
+
+#: internal/mediaviewer/viewer.go:199
+msgid "Leave Fullscreen"
+msgstr "Вийти з повноекранного режиму"
+
+#: internal/messages/prefs.go:137
+msgid "List of users whose messages you won't see."
+msgstr "Перелік користувачів, чиї повідомлення приховано."
+
+#: internal/messages/contentreactions.go:265
+msgid "Loading..."
+msgstr "Завантаження..."
+
+#: internal/window/window.go:169
+msgid "Login"
+msgstr "Вхід"
+
+#: internal/messages/composer/composer.go:557 internal/messages/view.go:1133
+msgid "Logs"
+msgstr "Журнал"
+
+#: internal/messages/component_select.go:336
+msgid "Make a selection"
+msgstr "Виберіть варіант"
+
+#: internal/messages/prefs.go:38
+msgid "Max Embed Width"
+msgstr "Ширина вкладення"
+
+#: internal/messages/prefs.go:46
+msgid "Max Image Height"
+msgstr "Висота картинки"
+
+#: internal/messages/content.go:102
+msgid "Message"
+msgstr "Повідомлення"
+
+#: internal/messages/composer/composer.go:318
+msgid "Message "
+msgstr "Повідомлення: "
+
+#: internal/gtkcord/state.go:408 internal/messages/prefs.go:136
+#: internal/messages/prefs.go:19 internal/messages/prefs.go:25
+#: internal/messages/prefs.go:31 internal/messages/prefs.go:39
+#: internal/messages/prefs.go:47 internal/messages/prefs.go:55
+#: internal/messages/prefs.go:61 internal/messages/prefs.go:87
+msgid "Messages"
+msgstr "Повідомлення"
+
+#: internal/messages/prefs.go:30
+msgid "Messages Width"
+msgstr "Ширина стовпця повідомлень"
+
+#: internal/window/afk.go:20
+msgid ""
+"Minutes without using Dissent before Discord sends notifications to your "
+"other devices instead. 0 disables this."
+msgstr ""
+"Час бездіяльності у хвилинах, після якого Discord перенаправлятиме сповіщення "
+"на інші пристрої. Значення 0 вимикає цю функцію."
+
+#: internal/forum/forum.go:117
+msgid "No Threads Found"
+msgstr "Гілок не знайдено"
+
+#: internal/window/chat.go:453
+msgid "No topic set."
+msgstr "Тему не вказано."
+
+#: internal/sidebar/userbar.go:192
+msgid "Offline"
+msgstr "Не в мережі"
+
+#: internal/sidebar/userbar.go:184
+msgid "Online"
+msgstr "У мережі"
+
+#: internal/mediaviewer/viewer.go:110
+msgid "Open Original"
+msgstr "Відкрити оригінал"
+
+#: internal/mediaviewer/viewer.go:139
+msgid "Original Size"
+msgstr "Початковий розмір"
+
+#: internal/gtkcord/state.go:401
+msgid "Override Member Colors"
+msgstr "Власні кольори учасників"
+
+#: internal/messages/content.go:163
+msgid "Panic caught while parsing markdown, please check logs."
+msgstr "Збій під час розбору розмітки Markdown. Перегляньте журнал."
+
+#: internal/messages/composer/input.go:30
+msgid "Persist Input"
+msgstr "Збереження введеного тексту"
+
+#: internal/messages/composer/input.go:32
+msgid ""
+"Persist the input message between sessions (to disk). If disabled, the input "
+"is only persisted for the current session on memory."
+msgstr ""
+"Зберігати набраний текст на диску між сеансами. Якщо вимкнено, текст "
+"зберігається лише в пам’яті до завершення поточного сеансу."
+
+#: internal/messages/content.go:191
+#, c-format
+msgid "Pinned <a href=\"#message/%d\">a message</a>."
+msgstr "Закріплено <a href=\"#message/%d\">повідомлення</a>."
+
+#: internal/messages/component_modal.go:229
+#: internal/messages/component_modal.go:341
+#: internal/messages/component_modal.go:381
+msgid "Please fill in all required fields."
+msgstr "Заповніть усі обов’язкові поля."
+
+#: internal/messages/poll.go:167
+msgid "Poll closed"
+msgstr "Опитування завершено"
+
+#: internal/sidebar/sidebar.go:101 internal/window/quickswitcher/dialog.go:47
+msgid "Quick Switcher"
+msgstr "Швидкий перехід"
+
+#: internal/messages/prefs.go:54
+msgid "Redact Messages"
+msgstr "Затирання повідомлень"
+
+#: internal/messages/prefs.go:56
+msgid ""
+"Redact instead of deleting messages. This will replace the message content "
+"with a redacted message."
+msgstr ""
+"Затирати вміст повідомлень замість видалення."
+
+#: internal/messages/content.go:479
+msgid "Redacted."
+msgstr "Затерто."
+
+#: internal/messages/composer/uploads.go:173
+msgid "Remove File"
+msgstr "Видалити файл"
+
+#: internal/messages/poll.go:182
+msgid "Remove vote"
+msgstr "Скасувати голос"
+
+#: internal/messages/content.go:198
+#, c-format
+msgid "Removed %s from the group."
+msgstr "Вилучено %s із групи."
+
+#: internal/messages/composer/composer.go:652
+msgid "Reply"
+msgstr "Відповісти"
+
+#: internal/messages/composer/composer.go:625
+#, c-format
+msgid "Replying to %s"
+msgstr "Відповідь для %s"
+
+#: internal/messages/composer/input.go:80
+msgid "Rich Preview"
+msgstr "Форматований перегляд"
+
+#: internal/session/session.go:40
+msgid "Run in Background"
+msgstr "Робота у фоновому режимі"
+
+#: internal/window/quickswitcher/quickswitcher.go:71
+msgid "Search"
+msgstr "Пошук"
+
+#: internal/sidebar/direct/view.go:93
+msgid "Search Users"
+msgstr "Пошук користувачів"
+
+#: internal/forum/forum.go:116
+msgid "Search threads"
+msgstr "Пошук гілок"
+
+#: internal/messages/component_select.go:147
+#, c-format
+msgid "Select %d"
+msgstr "Виберіть %d"
+
+#: internal/messages/component_select.go:151
+#, c-format
+msgid "Select %d to %d"
+msgstr "Виберіть від %d до %d"
+
+#: internal/messages/component_modal.go:383
+#, c-format
+msgid "Select at least %d options."
+msgstr "Виберіть принаймні %d."
+
+#: internal/messages/component_modal.go:385
+#, c-format
+msgid "Select at most %d options."
+msgstr "Виберіть щонайбільше %d."
+
+#: internal/messages/poll.go:147
+msgid "Select one answer"
+msgstr "Один варіант відповіді"
+
+#: internal/messages/poll.go:145
+msgid "Select one or more answers"
+msgstr "Один або кілька варіантів відповіді"
+
+#: internal/messages/component_select.go:149
+#, c-format
+msgid "Select up to %d"
+msgstr "Виберіть до %d"
+
+#: internal/messages/composer/composer.go:255
+msgid "Send Message"
+msgstr "Надіслати"
+
+#: internal/messages/composer/input.go:235
+msgid "Send Message on Enter"
+msgstr "Надсилання клавішею Enter"
+
+#: internal/messages/composer/input.go:237
+msgid ""
+"Send the message when the user hits the Enter key. Disable this for mobile."
+msgstr ""
+"Надсилати повідомлення натисканням клавіші Enter. На мобільних пристроях "
+"краще вимкнути."
+
+#: internal/sidebar/sidebar.go:103
+msgid "Set _Status"
+msgstr "Змінити _статус"
+
+#: internal/messages/typingindicator.go:215
+msgid "Several people are typing..."
+msgstr "Кілька учасників пишуть…"
+
+#: internal/messages/prefs.go:154 internal/messages/prefs.go:160
+msgid "Show"
+msgstr "Показати"
+
+#: internal/messages/composer/composer.go:42
+msgid "Show (and autocomplete) all emojis even if the user doesn't have Nitro."
+msgstr ""
+"Показ і автодоповнення всіх емоджі, навіть без підписки Nitro."
+
+#: internal/messages/composer/composer.go:40
+msgid "Show All Emojis"
+msgstr "Усі емоджі"
+
+#: internal/messages/prefs.go:24
+msgid "Show Blocked Messages"
+msgstr "Заблоковані повідомлення"
+
+#: internal/gtkcord/state.go:407
+msgid "Show Member Tag"
+msgstr "Тег учасника"
+
+#: internal/messages/view.go:152
+msgid "Show More"
+msgstr "Показати більше"
+
+#: internal/messages/prefs.go:60
+msgid "Show Summaries"
+msgstr "Підсумки розмов"
+
+#: internal/messages/message.go:211
+msgid "Show _Source"
+msgstr "_Джерело повідомлення"
+
+#: internal/messages/prefs.go:62
+msgid "Show message summaries as they come."
+msgstr "Показ підсумків повідомлень у міру їх надходження."
+
+#: internal/messages/prefs.go:26
+msgid ""
+"Show messages from blocked users as dimmed instead of completely hidden."
+msgstr ""
+"Показувати повідомлення заблокованих користувачів приглушеними замість "
+"повного приховування."
+
+#: internal/messages/poll.go:177
+msgid "Show results"
+msgstr "Показати результати"
+
+#: internal/messages/composer/uploads.go:121
+msgid "Skip"
+msgstr "Пропустити"
+
+#: internal/messages/composer/input_gtksource.go:16
+msgid "Spell Check"
+msgstr "Перевірка правопису"
+
+#: internal/messages/composer/uploads.go:168
+msgid "Spoiler"
+msgstr "Споган"
+
+#: internal/session/portal.go:21
+msgid ""
+"Start Dissent in the background when logging in. Requires Run in Background."
+msgstr ""
+"Запускати Dissent у фоновому режимі при вході. Потрібна "
+"увімкнена робота у фоновому режимі."
+
+#: internal/session/portal.go:19
+msgid "Start on Login"
+msgstr "Запуск при вході"
+
+#: internal/session/session.go:42
+msgid ""
+"Stay connected and keep sending notifications after the window is closed."
+msgstr ""
+"Підтримувати з’єднання й надсилати сповіщення після закриття вікна."
+
+#: internal/messages/composer/composer.go:582
+msgid "Stop Editing"
+msgstr "Скасувати редагування"
+
+#: internal/messages/summary.go:107
+msgid "Summary of this conversation"
+msgstr "Підсумок цієї розмови"
+
+#: internal/messages/component_modal.go:343
+#, c-format
+msgid "Text must be at least %d characters long."
+msgstr "Мінімальна довжина тексту — %d символів."
+
+#: internal/messages/component_modal.go:345
+#, c-format
+msgid "Text must be at most %d characters long."
+msgstr "Максимальна довжина тексту — %d символів."
+
+#: internal/messages/interaction.go:36
+msgid "The application did not respond"
+msgstr "Застосунок не реагує"
+
+#: internal/messages/prefs.go:48
+msgid "The maximum height of an image."
+msgstr "Найбільша висота зображення."
+
+#: internal/messages/prefs.go:40
+msgid ""
+"The maximum width of an embed or image. May impact minimum window width."
+msgstr ""
+"Найбільша ширина вбудованого вмісту або зображення. Може вплинути на "
+"найменшу ширину вікна."
+
+#: internal/messages/poll.go:334
+#, c-format
+msgid "The poll %s has ended in a tie."
+msgstr "Опитування «%s» завершилося нічиєю."
+
+#: internal/messages/poll.go:332
+#, c-format
+msgid "The poll %s has ended with no votes."
+msgstr "Опитування «%s» завершилося без жодного голосу."
+
+#: internal/messages/poll.go:328
+#, c-format
+msgid "The poll %s has ended. <b>%s</b> won with %d of %d votes (%d%%)."
+msgstr "Опитування «%s» завершилося. Переміг варіант <b>%s</b> — %d із %d голосів (%d%%)."
+
+#: internal/messages/content.go:203
+msgid "The server is now Nitro Boosted to Tier 1."
+msgstr "Сервер отримав 1-й рівень Nitro."
+
+#: internal/messages/content.go:205
+msgid "The server is now Nitro Boosted to Tier 2."
+msgstr "Сервер отримав 2-й рівень Nitro."
+
+#: internal/messages/content.go:207
+msgid "The server is now Nitro Boosted to Tier 3."
+msgstr "Сервер отримав 3-й рівень Nitro."
+
+#: internal/messages/prefs.go:88
+msgid ""
+"The style of the timestamp in compacted messages. Timestamp will show the "
+"time only, while Relative will show the time relative to the last message."
+msgstr ""
+"Вигляд позначки часу у згорнутих повідомленнях: точний час або час "
+"відносно попереднього повідомлення."
+
+#: internal/messages/prefs.go:32
+msgid "The width of the messages column."
+msgstr "Ширина стовпця повідомлень."
+
+#: internal/window/chat.go:477
+msgid "Threads"
+msgstr "Гілки"
+
+#: internal/messages/prefs.go:177
+msgid "Unblock"
+msgstr "Розблокувати"
+
+#: internal/sidebar/userbar.go:196
+msgid "Unknown"
+msgstr "Невідомо"
+
+#: internal/gtkcord/state.go:594
+msgid "Unknown channel"
+msgstr "Невідомий канал"
+
+#: internal/messages/components.go:445
+#, c-format
+msgid "Unsupported component: %s"
+msgstr "Непідтримуваний компонент: %s"
+
+#: internal/messages/composer/composer.go:235
+msgid "Upload File"
+msgstr "Прикріпити файл"
+
+#: internal/messages/composer/composer.go:383
+msgid "Upload Files"
+msgstr "Прикріпити файли"
+
+#: internal/session/session.go:46
+msgid "Use Discord's color preference"
+msgstr "Кольорова схема Discord"
+
+#: internal/gtkcord/state.go:403
+msgid "Use generated colors instead of role colors for members."
+msgstr "Згенеровані кольори замість кольорів ролей для учасників."
+
+#: internal/sidebar/sidebar.go:102
+msgid "User Settings"
+msgstr "Параметри користувача"
+
+#: internal/messages/message.go:253
+msgid "View Source"
+msgstr "Джерело повідомлення"
+
+#: internal/messages/poll.go:186
+msgid "Vote"
+msgstr "Проголосувати"
+
+#: internal/window/quickswitcher/quickswitcher.go:140
+msgid "Where would you like to go?"
+msgstr "Куди перейти?"
+
+#: internal/session/session.go:48
+msgid "Whether or not to use Discord's dark/light mode preference."
+msgstr "Дотримуватися налаштувань темної чи світлої теми Discord."
+
+#: internal/gtkcord/state.go:409
+msgid ""
+"Whether the member tag/username is also shown if they are using a nickname."
+msgstr ""
+"Показувати тег або ім’я користувача, навіть якщо встановлено псевдонім."
+
+#: internal/messages/component_modal.go:278
+msgid "Yes"
+msgstr "Так"
+
+#: internal/messages/composer/composer.go:460
+msgid "Your message is too long."
+msgstr "Повідомлення задовге."
+
+#: internal/mediaviewer/viewer.go:140
+msgid "Zoom In"
+msgstr "Збільшити"
+
+#: internal/mediaviewer/viewer.go:138
+msgid "Zoom Out"
+msgstr "Зменшити"
+
+#: internal/messages/view.go:1241
+msgid "_Cancel"
+msgstr "_Скасувати"
+
+#: internal/messages/message.go:210 internal/messages/view.go:1242
+msgid "_Delete"
+msgstr "В_идалити"
+
+#: internal/messages/message.go:209
+msgid "_Edit"
+msgstr "_Редагувати"
+
+#: internal/messages/message.go:208
+msgid "_Reply"
+msgstr "_Відповісти"
