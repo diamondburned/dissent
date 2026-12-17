@@ -294,7 +294,7 @@ func (i *Input) readClipboard() {
 		}
 	}
 
-	clipboard.ReadAsync(i.ctx, mimeTypes, int(glib.PriorityDefault), func(res gio.AsyncResulter) {
+	clipboard.ReadAsync(i.ctx, preferredClipboardMIMETypes(mimeTypes), int(glib.PriorityDefault), func(res gio.AsyncResulter) {
 		typ, streamer, err := clipboard.ReadFinish(res)
 		if err != nil {
 			app.Error(i.ctx, errors.Wrap(err, "failed to read clipboard"))
@@ -341,4 +341,44 @@ func (i *Input) readClipboard() {
 			return func() { i.ctrl.PasteClipboardFile(file) }
 		})
 	})
+}
+
+// preferredClipboardMIMETypes reorders the clipboard's MIME types so that
+// standard image types are tried first, with image/png at the top.
+// GDK prefers the types listed first when reading the clipboard, and some
+// apps (notably Qt ones such as Flameshot and Spectacle) advertise their
+// private application/x-qt-image type before image/png. Reading that type
+// yields a file with no known extension, which Discord shows as a plain file
+// instead of an image. The private Qt type is dropped whenever a standard
+// image type is also offered.
+func preferredClipboardMIMETypes(mimeTypes []string) []string {
+	const qtImage = "application/x-qt-image"
+
+	var png, images, others []string
+	for _, mime := range mimeTypes {
+		switch {
+		case mime == "image/png":
+			png = append(png, mime)
+		case strings.HasPrefix(mime, "image/"):
+			images = append(images, mime)
+		default:
+			others = append(others, mime)
+		}
+	}
+
+	if len(png) > 0 || len(images) > 0 {
+		filtered := others[:0]
+		for _, mime := range others {
+			if mime != qtImage {
+				filtered = append(filtered, mime)
+			}
+		}
+		others = filtered
+	}
+
+	sorted := make([]string, 0, len(mimeTypes))
+	sorted = append(sorted, png...)
+	sorted = append(sorted, images...)
+	sorted = append(sorted, others...)
+	return sorted
 }
