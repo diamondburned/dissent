@@ -16,6 +16,7 @@ import (
 	coreglib "github.com/diamondburned/gotk4/pkg/core/glib"
 	"libdb.so/ctxt"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
 	"libdb.so/dissent/internal/session"
 	"libdb.so/dissent/internal/window/login"
 	"libdb.so/dissent/internal/window/quickswitcher"
@@ -154,7 +155,7 @@ func (w *Window) initActions() {
 	})
 
 	gtkutil.AddActionShortcuts(w, map[string]string{
-		"<Ctrl>K": "win.quick-switcher",
+		"<" + keyboard.ShortcutModifier() + ">K": "win.quick-switcher",
 	})
 }
 

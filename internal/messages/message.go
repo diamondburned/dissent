@@ -23,6 +23,7 @@ import (
 	"github.com/diamondburned/gotkit/gtkutil/textutil"
 	"github.com/diamondburned/ningen/v3"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
 )
 
 var _ = cssutil.WriteCSS(`
@@ -271,6 +272,7 @@ func (m *message) ShowSource() {
 	}
 
 	t := gtk.NewTextViewWithBuffer(buf)
+	keyboard.AddTextEditingShortcuts(t)
 	t.SetEditable(false)
 	t.SetCursorVisible(false)
 	t.SetWrapMode(gtk.WrapWordChar)

@@ -18,6 +18,7 @@ import (
 	"github.com/diamondburned/gotkit/gtkutil"
 	"github.com/diamondburned/gotkit/gtkutil/cssutil"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
 	"libdb.so/dissent/internal/session"
 	"libdb.so/dissent/internal/window"
 	"libdb.so/dissent/internal/window/about"
@@ -116,7 +117,7 @@ func (a *Application) startup() {
 		"app.open-guild":   a.forwardActionToWindow("open-guild", gtkcord.SnowflakeVariant),
 	})
 	a.app.AddActionShortcuts(map[string]string{
-		"<Ctrl>Q": "app.quit",
+		"<" + keyboard.ShortcutModifier() + ">Q": "app.quit",
 	})
 
 	ctx := a.app.Context()

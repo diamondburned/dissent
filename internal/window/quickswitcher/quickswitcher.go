@@ -13,11 +13,11 @@ import (
 	"github.com/diamondburned/gotkit/gtkutil/cssutil"
 	"github.com/diamondburned/gotkit/gtkutil/textutil"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
 )
 
 // QuickSwitcher is a search box capable of looking up guilds and channels for
-// quickly jumping to them. It replicates the Ctrl+K dialog of the desktop
-// client.
+// quickly jumping to them. It replicates the desktop client's quick switcher.
 type QuickSwitcher struct {
 	*gtk.Box
 	ctx   gtkutil.Cancellable
@@ -66,6 +66,7 @@ func NewQuickSwitcher(ctx context.Context) *QuickSwitcher {
 	qs.index.update(ctx)
 
 	qs.search = gtk.NewSearchEntry()
+	keyboard.AddTextEditingShortcuts(qs.search)
 	qs.search.AddCSSClass("quickswitcher-search")
 	qs.search.SetHExpand(true)
 	qs.search.SetObjectProperty("placeholder-text", "Search")

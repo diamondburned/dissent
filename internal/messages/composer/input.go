@@ -24,6 +24,7 @@ import (
 	"github.com/diamondburned/gotkit/utils/osutil"
 	"github.com/pkg/errors"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
 )
 
 var persistInput = prefs.NewBool(true, prefs.PropMeta{
@@ -140,6 +141,7 @@ func NewInput(ctx context.Context, ctrl InputController, chID discord.ChannelID)
 	i.Buffer = input.Buffer
 
 	i.TextView = input.View
+	keyboard.AddTextEditingShortcuts(i.TextView)
 	i.TextView.SetWrapMode(gtk.WrapWordChar)
 	i.TextView.SetAcceptsTab(true)
 	i.TextView.SetHExpand(true)

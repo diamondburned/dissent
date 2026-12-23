@@ -15,6 +15,7 @@ import (
 	"github.com/diamondburned/gotkit/gtkutil/cssutil"
 	"github.com/diamondburned/ningen/v3/states/read"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
 )
 
 // ChannelView displays a list of direct messaging channels.
@@ -88,6 +89,7 @@ func NewChannelView(ctx context.Context) *ChannelView {
 	v.scroll.SetChild(v.list)
 
 	v.searchEntry = gtk.NewSearchEntry()
+	keyboard.AddTextEditingShortcuts(v.searchEntry)
 	v.searchEntry.SetHExpand(true)
 	v.searchEntry.SetVAlign(gtk.AlignCenter)
 	v.searchEntry.SetObjectProperty("placeholder-text", locale.Get("Search Users"))
