@@ -217,7 +217,6 @@ func New(ctx context.Context, uri string, opts embed.Opts) *Viewer {
 		"Escape":       "viewer.escape",
 		"F11":          "viewer.fullscreen",
 		modifier + "S": "viewer.download",
-		modifier + "W": "viewer.close",
 	}
 	if v.zoom != nil {
 		actions["viewer.zoom-in"] = func() { v.zoom.zoomBy(zoomStep) }

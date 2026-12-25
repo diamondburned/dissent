@@ -129,6 +129,8 @@ func (w *Window) initActions() {
 		"open-dms":       func() { w.useChatPage((*ChatPage).OpenDMs) },
 		"reset-view":     func() { w.useChatPage((*ChatPage).ResetView) },
 		"quick-switcher": func() { w.useChatPage((*ChatPage).OpenQuickSwitcher) },
+		"new-tab":        func() { w.useChatPage(func(p *ChatPage) { p.newTab() }) },
+		"close-tab":      func() { w.useChatPage((*ChatPage).closeCurrentTab) },
 	})
 
 	gtkutil.AddActionCallbacks(w, map[string]gtkutil.ActionCallback{
@@ -156,6 +158,8 @@ func (w *Window) initActions() {
 
 	gtkutil.AddActionShortcuts(w, map[string]string{
 		"<" + keyboard.ShortcutModifier() + ">K": "win.quick-switcher",
+		"<" + keyboard.ShortcutModifier() + ">T": "win.new-tab",
+		"<" + keyboard.ShortcutModifier() + ">W": "win.close-tab",
 	})
 }
 

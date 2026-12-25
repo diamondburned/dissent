@@ -330,6 +330,12 @@ func (p *ChatPage) newTab() *chatTab {
 	return tab
 }
 
+func (p *ChatPage) closeCurrentTab() {
+	if page := p.tabView.SelectedPage(); page != nil {
+		p.tabView.ClosePage(page)
+	}
+}
+
 func (p *ChatPage) onActiveTabChange(page *adw.TabPage) {
 	// Remove the previous header buttons.
 	for _, button := range p.lastButtons {
