@@ -142,16 +142,16 @@ func (w *Window) initActions() {
 			w.useChatPage(func(p *ChatPage) { p.useComposer((*composer.View).OpenUploadDialog) })
 		},
 		"previous-channel": func() {
-			w.useChatPage(func(p *ChatPage) { p.openAdjacentChannel(navigation.Previous) })
+			w.useChatPage(func(p *ChatPage) { p.Sidebar.OpenAdjacentChannel(navigation.Previous) })
 		},
 		"next-channel": func() {
-			w.useChatPage(func(p *ChatPage) { p.openAdjacentChannel(navigation.Next) })
+			w.useChatPage(func(p *ChatPage) { p.Sidebar.OpenAdjacentChannel(navigation.Next) })
 		},
 		"previous-guild": func() {
-			w.useChatPage(func(p *ChatPage) { p.openAdjacentGuild(navigation.Previous) })
+			w.useChatPage(func(p *ChatPage) { p.Sidebar.OpenAdjacentGuild(navigation.Previous) })
 		},
 		"next-guild": func() {
-			w.useChatPage(func(p *ChatPage) { p.openAdjacentGuild(navigation.Next) })
+			w.useChatPage(func(p *ChatPage) { p.Sidebar.OpenAdjacentGuild(navigation.Next) })
 		},
 	})
 

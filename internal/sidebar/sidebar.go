@@ -139,16 +139,32 @@ func (s *Sidebar) GuildID() discord.GuildID {
 	return ch.GuildID()
 }
 
-// AdjacentChannel returns the channel before or after the selected one in the
+// OpenAdjacentChannel opens the channel before or after the selected one in the
 // channel list that is currently shown.
-func (s *Sidebar) AdjacentChannel(dir navigation.Direction) (discord.ChannelID, bool) {
+func (s *Sidebar) OpenAdjacentChannel(dir navigation.Direction) {
 	view, ok := s.current.w.(interface {
 		AdjacentChannel(navigation.Direction) (discord.ChannelID, bool)
 	})
 	if !ok {
-		return 0, false
+		return
 	}
-	return view.AdjacentChannel(dir)
+	if id, ok := view.AdjacentChannel(dir); ok {
+		s.ActivateAction("win.open-channel", gtkcord.NewChannelIDVariant(id))
+	}
+}
+
+// OpenAdjacentGuild opens the guild before or after the current one. The direct
+// messages are treated as being above the first guild.
+func (s *Sidebar) OpenAdjacentGuild(dir navigation.Direction) {
+	id, ok := s.Guilds.AdjacentGuild(s.GuildID(), dir)
+	switch {
+	case !ok:
+		return
+	case id.IsValid():
+		s.ActivateAction("win.open-guild", gtkcord.NewGuildIDVariant(id))
+	default:
+		s.ActivateAction("win.open-dms", nil)
+	}
 }
 
 func (s *Sidebar) stackSelect(w gtk.Widgetter) {
