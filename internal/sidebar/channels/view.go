@@ -3,6 +3,7 @@ package channels
 import (
 	"context"
 	"log/slog"
+	"slices"
 
 	"github.com/diamondburned/arikawa/v3/discord"
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
@@ -11,6 +12,7 @@ import (
 	"github.com/diamondburned/gotkit/gtkutil"
 	"github.com/diamondburned/gotkit/gtkutil/cssutil"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/sidebar/navigation"
 )
 
 // Refactor notice
@@ -275,6 +277,32 @@ func (v *View) findChannelItem(id discord.ChannelID) (uint, bool) {
 	}
 	// TODO: recursively search v.model so we can find collapsed channels.
 	return n, false
+}
+
+// AdjacentChannel returns the visible channel before or after the selected one.
+func (v *View) AdjacentChannel(dir navigation.Direction) (discord.ChannelID, bool) {
+	state := gtkcord.FromContext(v.ctx.Take())
+
+	ids := make([]discord.ChannelID, v.selection.NItems())
+	for i := range ids {
+		ids[i] = channelIDFromItem(v.selection.Item(uint(i)))
+	}
+
+	// The selected channel may not be listed, such as when its category is
+	// collapsed. Move from its closest listed parent in that case.
+	current := v.selectID
+	for current.IsValid() && !slices.Contains(ids, current) {
+		ch, _ := state.Cabinet.Channel(current)
+		if ch == nil {
+			break
+		}
+		current = ch.ParentID
+	}
+
+	return navigation.Adjacent(ids, current, dir, func(id discord.ChannelID) bool {
+		ch, _ := state.Cabinet.Channel(id)
+		return ch != nil && ch.Type != discord.GuildCategory
+	})
 }
 
 // GuildID returns the view's guild ID.

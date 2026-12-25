@@ -15,6 +15,8 @@ import (
 	"github.com/diamondburned/gotkit/gtkutil/cssutil"
 	"github.com/diamondburned/ningen/v3/states/read"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
+	"libdb.so/dissent/internal/sidebar/navigation"
 )
 
 // ChannelView displays a list of direct messaging channels.
@@ -88,6 +90,7 @@ func NewChannelView(ctx context.Context) *ChannelView {
 	v.scroll.SetChild(v.list)
 
 	v.searchEntry = gtk.NewSearchEntry()
+	keyboard.AddTextEditingShortcuts(v.searchEntry)
 	v.searchEntry.SetHExpand(true)
 	v.searchEntry.SetVAlign(gtk.AlignCenter)
 	v.searchEntry.SetObjectProperty("placeholder-text", locale.Get("Search Users"))
@@ -161,6 +164,33 @@ func (v *ChannelView) SelectChannel(chID discord.ChannelID) {
 	slog.Debug(
 		"selected DM channel immediately",
 		"channel_id", chID)
+}
+
+// AdjacentChannel returns the visible channel before or after the selected one.
+func (v *ChannelView) AdjacentChannel(dir navigation.Direction) (discord.ChannelID, bool) {
+	var ids []discord.ChannelID
+	var current discord.ChannelID
+
+	for i := 0; ; i++ {
+		row := v.list.RowAtIndex(i)
+		if row == nil {
+			break
+		}
+
+		ch := v.rowChannel(row)
+		if ch == nil {
+			continue
+		}
+
+		ids = append(ids, ch.id)
+		if row.IsSelected() {
+			current = ch.id
+		}
+	}
+
+	return navigation.Adjacent(ids, current, dir, func(id discord.ChannelID) bool {
+		return v.filter(v.channels[id].ListBoxRow)
+	})
 }
 
 // Invalidate invalidates the whole channel view.

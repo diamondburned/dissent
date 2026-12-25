@@ -25,6 +25,7 @@ import (
 	"libdb.so/dissent/internal/forum"
 	"libdb.so/dissent/internal/gtkcord"
 	"libdb.so/dissent/internal/messages"
+	"libdb.so/dissent/internal/messages/composer"
 	"libdb.so/dissent/internal/sidebar"
 	"libdb.so/dissent/internal/sidebar/channels"
 	"libdb.so/dissent/internal/window/backbutton"
@@ -286,6 +287,21 @@ func (p *ChatPage) OpenChannel(chID discord.ChannelID) {
 	}
 }
 
+// useComposer calls f with the composer of the current tab, if it has one.
+func (p *ChatPage) useComposer(f func(*composer.View)) {
+	page := p.tabView.SelectedPage()
+	if page == nil {
+		return
+	}
+	tab := p.tabs[page.Native()]
+	if tab == nil {
+		return
+	}
+	if view, ok := tab.view.(*messages.View); ok {
+		f(view.Composer)
+	}
+}
+
 func updateTabInfo(ctx context.Context, page *adw.TabPage, chID discord.ChannelID) {
 	if chID.IsValid() {
 		page.SetIcon(gio.NewThemedIcon("channel-symbolic"))
@@ -328,6 +344,12 @@ func (p *ChatPage) newTab() *chatTab {
 	p.tabView.SetSelectedPage(page)
 
 	return tab
+}
+
+func (p *ChatPage) closeCurrentTab() {
+	if page := p.tabView.SelectedPage(); page != nil {
+		p.tabView.ClosePage(page)
+	}
 }
 
 func (p *ChatPage) onActiveTabChange(page *adw.TabPage) {

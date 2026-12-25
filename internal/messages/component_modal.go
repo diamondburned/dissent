@@ -12,6 +12,7 @@ import (
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
 	"github.com/diamondburned/gotk4/pkg/gtk/v4"
 	"github.com/diamondburned/gotkit/app/locale"
+	"libdb.so/dissent/internal/keyboard"
 )
 
 var (
@@ -331,6 +332,7 @@ func (m *componentModal) textInput(component *discord.TextInputComponent) modalI
 		widget = entry
 		text = entry.Text
 	}
+	keyboard.AddTextEditingShortcuts(widget)
 
 	return modalInput{
 		widget: widget,

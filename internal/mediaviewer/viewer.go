@@ -24,6 +24,7 @@ import (
 	"github.com/diamondburned/gotkit/gtkutil"
 	"github.com/diamondburned/gotkit/gtkutil/cssutil"
 	"github.com/diamondburned/gotkit/gtkutil/imgutil"
+	"libdb.so/dissent/internal/keyboard"
 )
 
 var _ = cssutil.WriteCSS(`
@@ -211,22 +212,22 @@ func New(ctx context.Context, uri string, opts embed.Opts) *Viewer {
 		"viewer.copy-url":      v.copyURL,
 		"viewer.open-original": v.openOriginal,
 	}
+	modifier := "<" + keyboard.ShortcutModifier() + ">"
 	shortcuts := map[string]string{
-		"Escape":  "viewer.escape",
-		"F11":     "viewer.fullscreen",
-		"<Ctrl>S": "viewer.download",
-		"<Ctrl>W": "viewer.close",
+		"Escape":       "viewer.escape",
+		"F11":          "viewer.fullscreen",
+		modifier + "S": "viewer.download",
 	}
 	if v.zoom != nil {
 		actions["viewer.zoom-in"] = func() { v.zoom.zoomBy(zoomStep) }
 		actions["viewer.zoom-out"] = func() { v.zoom.zoomBy(1 / zoomStep) }
 		actions["viewer.zoom-fit"] = v.zoom.fit
 		actions["viewer.zoom-original"] = func() { v.zoom.zoomTo(1) }
-		shortcuts["<Ctrl>plus"] = "viewer.zoom-in"
-		shortcuts["<Ctrl>equal"] = "viewer.zoom-in"
-		shortcuts["<Ctrl>minus"] = "viewer.zoom-out"
-		shortcuts["<Ctrl>0"] = "viewer.zoom-fit"
-		shortcuts["<Ctrl>1"] = "viewer.zoom-original"
+		shortcuts[modifier+"plus"] = "viewer.zoom-in"
+		shortcuts[modifier+"equal"] = "viewer.zoom-in"
+		shortcuts[modifier+"minus"] = "viewer.zoom-out"
+		shortcuts[modifier+"0"] = "viewer.zoom-fit"
+		shortcuts[modifier+"1"] = "viewer.zoom-original"
 	}
 	gtkutil.BindActionMap(v, actions)
 	gtkutil.AddActionShortcuts(v, shortcuts)

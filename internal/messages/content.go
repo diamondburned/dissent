@@ -25,6 +25,7 @@ import (
 	"github.com/diamondburned/ningen/v3/discordmd"
 	"libdb.so/ctxt"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/keyboard"
 )
 
 // Content is the message content widget.
@@ -446,6 +447,17 @@ func (c *Content) newInteractionBox(m *discord.Message) gtk.Widgetter {
 }
 
 func (c *Content) append(w gtk.Widgetter) {
+	gtkutil.WalkWidget(w, func(child gtk.Widgetter) bool {
+		switch child := child.(type) {
+		case *gtk.TextView:
+			keyboard.AddTextEditingShortcuts(child)
+		case *gtk.Label:
+			if child.Selectable() {
+				keyboard.AddTextEditingShortcuts(child)
+			}
+		}
+		return false
+	})
 	c.Box.Append(w)
 	c.child = append(c.child, w)
 }
