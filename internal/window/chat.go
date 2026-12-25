@@ -25,8 +25,10 @@ import (
 	"libdb.so/dissent/internal/forum"
 	"libdb.so/dissent/internal/gtkcord"
 	"libdb.so/dissent/internal/messages"
+	"libdb.so/dissent/internal/messages/composer"
 	"libdb.so/dissent/internal/sidebar"
 	"libdb.so/dissent/internal/sidebar/channels"
+	"libdb.so/dissent/internal/sidebar/navigation"
 	"libdb.so/dissent/internal/window/backbutton"
 	"libdb.so/dissent/internal/window/quickswitcher"
 )
@@ -283,6 +285,43 @@ func (p *ChatPage) OpenChannel(chID discord.ChannelID) {
 	if ch != nil {
 		// Save the last opened channel for the guild.
 		p.lastChannelState.Set(ch.GuildID.String(), chID)
+	}
+}
+
+// openAdjacentChannel opens the channel before or after the selected one in the
+// sidebar.
+func (p *ChatPage) openAdjacentChannel(dir navigation.Direction) {
+	if id, ok := p.Sidebar.AdjacentChannel(dir); ok {
+		p.OpenChannel(id)
+	}
+}
+
+// openAdjacentGuild opens the guild before or after the current one in the
+// sidebar. The direct messages are treated as being above the first guild.
+func (p *ChatPage) openAdjacentGuild(dir navigation.Direction) {
+	id, ok := p.Sidebar.Guilds.AdjacentGuild(p.Sidebar.GuildID(), dir)
+	if !ok {
+		return
+	}
+	if id.IsValid() {
+		p.OpenGuild(id)
+	} else {
+		p.OpenDMs()
+	}
+}
+
+// useComposer calls f with the composer of the current tab, if it has one.
+func (p *ChatPage) useComposer(f func(*composer.View)) {
+	page := p.tabView.SelectedPage()
+	if page == nil {
+		return
+	}
+	tab := p.tabs[page.Native()]
+	if tab == nil {
+		return
+	}
+	if view, ok := tab.view.(*messages.View); ok {
+		f(view.Composer)
 	}
 }
 

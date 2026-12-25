@@ -3,6 +3,7 @@ package window
 import (
 	"context"
 	"log/slog"
+	"runtime"
 
 	"github.com/diamondburned/arikawa/v3/discord"
 	"github.com/diamondburned/gotk4-adwaita/pkg/adw"
@@ -17,7 +18,9 @@ import (
 	"libdb.so/ctxt"
 	"libdb.so/dissent/internal/gtkcord"
 	"libdb.so/dissent/internal/keyboard"
+	"libdb.so/dissent/internal/messages/composer"
 	"libdb.so/dissent/internal/session"
+	"libdb.so/dissent/internal/sidebar/navigation"
 	"libdb.so/dissent/internal/window/login"
 	"libdb.so/dissent/internal/window/quickswitcher"
 )
@@ -131,6 +134,25 @@ func (w *Window) initActions() {
 		"quick-switcher": func() { w.useChatPage((*ChatPage).OpenQuickSwitcher) },
 		"new-tab":        func() { w.useChatPage(func(p *ChatPage) { p.newTab() }) },
 		"close-tab":      func() { w.useChatPage((*ChatPage).closeCurrentTab) },
+
+		"choose-emoji": func() {
+			w.useChatPage(func(p *ChatPage) { p.useComposer((*composer.View).OpenEmojiChooser) })
+		},
+		"upload-files": func() {
+			w.useChatPage(func(p *ChatPage) { p.useComposer((*composer.View).OpenUploadDialog) })
+		},
+		"previous-channel": func() {
+			w.useChatPage(func(p *ChatPage) { p.openAdjacentChannel(navigation.Previous) })
+		},
+		"next-channel": func() {
+			w.useChatPage(func(p *ChatPage) { p.openAdjacentChannel(navigation.Next) })
+		},
+		"previous-guild": func() {
+			w.useChatPage(func(p *ChatPage) { p.openAdjacentGuild(navigation.Previous) })
+		},
+		"next-guild": func() {
+			w.useChatPage(func(p *ChatPage) { p.openAdjacentGuild(navigation.Next) })
+		},
 	})
 
 	gtkutil.AddActionCallbacks(w, map[string]gtkutil.ActionCallback{
@@ -161,6 +183,23 @@ func (w *Window) initActions() {
 		"<" + keyboard.ShortcutModifier() + ">T": "win.new-tab",
 		"<" + keyboard.ShortcutModifier() + ">W": "win.close-tab",
 	})
+
+	// Linux is left out, since Ctrl+Shift+U is used there for entering Unicode
+	// characters and Ctrl+Alt+Up/Down for switching workspaces.
+	if runtime.GOOS == "darwin" || runtime.GOOS == "windows" {
+		modifier := "<" + keyboard.ShortcutModifier() + ">"
+
+		// Capture these before the composer, which otherwise handles the arrow
+		// keys regardless of the modifiers.
+		keyboard.AddCapturedActionShortcuts(w, map[string]string{
+			modifier + "E":         "win.choose-emoji",
+			modifier + "<Shift>U":  "win.upload-files",
+			"<Alt>Up":              "win.previous-channel",
+			"<Alt>Down":            "win.next-channel",
+			modifier + "<Alt>Up":   "win.previous-guild",
+			modifier + "<Alt>Down": "win.next-guild",
+		})
+	}
 }
 
 func (w *Window) SwitchToChatPage() {

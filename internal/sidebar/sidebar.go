@@ -16,6 +16,7 @@ import (
 	"libdb.so/dissent/internal/sidebar/direct"
 	"libdb.so/dissent/internal/sidebar/directbutton"
 	"libdb.so/dissent/internal/sidebar/guilds"
+	"libdb.so/dissent/internal/sidebar/navigation"
 )
 
 // Sidebar is the bar on the left side of the application once it's logged in.
@@ -136,6 +137,18 @@ func (s *Sidebar) GuildID() discord.GuildID {
 		return 0
 	}
 	return ch.GuildID()
+}
+
+// AdjacentChannel returns the channel before or after the selected one in the
+// channel list that is currently shown.
+func (s *Sidebar) AdjacentChannel(dir navigation.Direction) (discord.ChannelID, bool) {
+	view, ok := s.current.w.(interface {
+		AdjacentChannel(navigation.Direction) (discord.ChannelID, bool)
+	})
+	if !ok {
+		return 0, false
+	}
+	return view.AdjacentChannel(dir)
 }
 
 func (s *Sidebar) stackSelect(w gtk.Widgetter) {

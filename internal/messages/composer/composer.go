@@ -378,6 +378,22 @@ func (v *View) resetAction() {
 	})
 }
 
+// OpenEmojiChooser opens the emoji chooser. It does nothing while editing a
+// message, since the emoji button is not shown then.
+func (v *View) OpenEmojiChooser() {
+	if !v.state.editing {
+		v.emojiButton.Popup()
+	}
+}
+
+// OpenUploadDialog opens the dialog for choosing files to upload. It does
+// nothing while editing a message, since files cannot be added then.
+func (v *View) OpenUploadDialog() {
+	if !v.state.editing {
+		v.upload()
+	}
+}
+
 func (v *View) upload() {
 	d := gtk.NewFileDialog()
 	d.SetTitle(app.FromContext(v.ctx).SuffixedTitle(locale.Get("Upload Files")))

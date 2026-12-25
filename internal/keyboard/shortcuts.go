@@ -15,6 +15,23 @@ func ShortcutModifier() string {
 	return "Ctrl"
 }
 
+// AddCapturedActionShortcuts is like gtkutil.AddActionShortcuts, except the
+// shortcuts take precedence over the key handlers of the widget's children.
+func AddCapturedActionShortcuts(widget gtk.Widgetter, shortcuts map[string]string) {
+	controller := gtk.NewShortcutController()
+	controller.SetPropagationPhase(gtk.PhaseCapture)
+
+	for key, action := range shortcuts {
+		trigger := gtk.NewShortcutTriggerParseString(key)
+		if trigger == nil {
+			panic("keyboard: invalid shortcut " + key)
+		}
+		controller.AddShortcut(gtk.NewShortcut(trigger, gtk.NewNamedAction(action)))
+	}
+
+	gtk.BaseWidget(widget).AddController(controller)
+}
+
 // AddTextEditingShortcuts adds macOS Command shortcuts to a text widget.
 func AddTextEditingShortcuts(widget gtk.Widgetter) {
 	if runtime.GOOS != "darwin" {

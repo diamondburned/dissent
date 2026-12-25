@@ -14,6 +14,7 @@ import (
 	"github.com/diamondburned/ningen/v3/states/read"
 	"github.com/pkg/errors"
 	"libdb.so/dissent/internal/gtkcord"
+	"libdb.so/dissent/internal/sidebar/navigation"
 )
 
 // ViewChild is a child inside the guilds view. It is either a *Guild or a
@@ -354,6 +355,22 @@ func (v *View) eachGuild(f func(*Guild) (stop bool)) {
 			}
 		}
 	}
+}
+
+// AdjacentGuild returns the available guild before or after the given one,
+// including guilds in collapsed folders. The ID 0 stands for the direct
+// messages, which are above all guilds.
+func (v *View) AdjacentGuild(current discord.GuildID, dir navigation.Direction) (discord.GuildID, bool) {
+	ids := []discord.GuildID{0}
+	v.eachGuild(func(g *Guild) bool {
+		ids = append(ids, g.ID())
+		return false
+	})
+
+	return navigation.Adjacent(ids, current, dir, func(id discord.GuildID) bool {
+		// Unavailable guilds are insensitive.
+		return !id.IsValid() || v.Guild(id).Sensitive()
+	})
 }
 
 // SetSelectedGuild sets the selected guild. It does not propagate the selection
